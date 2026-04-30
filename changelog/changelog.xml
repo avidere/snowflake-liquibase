@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.9.xsd">
+
+    <changeSet  author="liquibase-docs"  id="tagDatabase-example">
+        <tagDatabase  tag="version_1.3"/>
+    </changeSet>
+    <changeSet  author="avinash"  id="1" runOnChange="true">
+        <sqlFile path="dbscripts/DDL/employe.sql"/>
+        <rollback>
+            <sqlFile path="dbscripts/rollback/employe_rollback.sql"/>
+        </rollback>
+    </changeSet>
+    <changeSet  author="avinash"  id="2" runOnChange="true">
+        <sqlFile path="dbscripts/DDL/employe_alter.sql"/>
+        <rollback>
+            <sqlFile path="dbscripts/rollback/employe_alter_rollback.sql"/>
+        </rollback> 
+    </changeSet>
+
+</databaseChangeLog>
